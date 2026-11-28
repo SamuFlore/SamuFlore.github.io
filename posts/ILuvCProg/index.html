@@ -46,7 +46,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://samuflore.top/images/avatar.jpg">
 <meta property="article:published_time" content="2026-11-28T11:30:43.000Z">
-<meta property="article:modified_time" content="2026-11-28T13:48:21.106Z">
+<meta property="article:modified_time" content="2026-11-28T14:17:25.258Z">
 <meta property="article:author" content="Samustach Floresein">
 <meta property="article:tag" content="葭月">
 <meta property="article:tag" content="C">
@@ -78,7 +78,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar.jpg"},"dateCreated":"2026-11-28T19:30:43+08:00","dateModified":"2026-11-28T21:48:21+08:00","datePublished":"2026-11-28T19:30:43+08:00","description":"期末试题手抄版。","headline":"[C 語言系統級編程]2026 北航 C 语言系统级编程期末测试","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/ILuvCProg/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar.jpg"}},"url":"https://samuflore.top/posts/ILuvCProg/","keywords":"葭月, C","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar.jpg"},"dateCreated":"2026-11-28T19:30:43+08:00","dateModified":"2026-11-28T22:17:25+08:00","datePublished":"2026-11-28T19:30:43+08:00","description":"期末试题手抄版。","headline":"[C 語言系統級編程]2026 北航 C 语言系统级编程期末测试","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/ILuvCProg/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar.jpg"}},"url":"https://samuflore.top/posts/ILuvCProg/","keywords":"葭月, C","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"]}</script>
   <link rel="preload" href="/fonts/Torus-Regular.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="/fonts/GenKiMin2TC.css?v=20261019-swap"><link rel="stylesheet" href="/fonts/MonaspaceArgon.css?v=20261110-woff2"><style>
   @font-face {
     font-family: 'Torus';
@@ -517,8 +517,8 @@
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/2026-2027-%E5%AD%B8%E5%B9%B4/">2026 - 2027 學年</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/2026-2027-%E5%AD%B8%E5%B9%B4/C-%E8%AA%9E%E8%A8%80%E7%B3%BB%E7%B5%B1%E7%B4%9A%E7%B7%A8%E7%A8%8B/">C 語言系統級編程</a>
-</div><div class="right"><span class="cap reading">1483 字 · 约 5 分钟</span></div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><a class="author" href="/author/samuflore/">Seymiris Asakawa</a><span class="sep"></span><span class="text created"><time datetime="2026-11-28T11:30:43.000Z">2026-11-28</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-28T13:48:21.106Z">2026-11-28</time></span></div>
+</div><div class="right"><span class="cap reading">1468 字 · 约 5 分钟</span></div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><a class="author" href="/author/samuflore/">Seymiris Asakawa</a><span class="sep"></span><span class="text created"><time datetime="2026-11-28T11:30:43.000Z">2026-11-28</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-28T14:17:25.258Z">2026-11-28</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
@@ -642,7 +642,7 @@
 </div>
 <ol start="11">
 <li class="lvl-4">
-<p>执行 <code>printf(%d\n, sizeof("hello\0"));</code> 的结果是（　　）</p>
+<p>执行 <code>printf("%d\n", sizeof("hello\0"));</code> 的结果是（　　）</p>
 </li>
 </ol>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 20px;font-size: 13px">
@@ -739,14 +739,14 @@
 </div>
 <ol start="19">
 <li class="lvl-4">
-<p>有 <code>typedef char AAAINT[2][3][4]; AAAINT a; p = &amp;a[0]</code>，则 <code>p</code> 的声明应当是（　　）</p>
+<p>有 <code>typedef char AAAINT[2][3][4]; AAAINT a; p = &amp;a[0];</code>，则 <code>p</code> 的声明应当是（　　）</p>
 </li>
 </ol>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 20px;font-size: 13px">
-  <div>A. <code>char* p[2]</code></div>
-  <div>B. <code>char* p[2][3]</code></div>
-  <div>C. <code>char* p[3][4]</code></div>
-  <div>D. <code>char* p[2][3][4]</code></div>
+  <div>A. <code>char (*p)[2]</code></div>
+  <div>B. <code>char (*p)[2][3]</code></div>
+  <div>C. <code>char (*p)[3][4]</code></div>
+  <div>D. <code>char (*p)[2][3][4]</code></div>
 </div>
 <ol start="20">
 <li class="lvl-4">
@@ -828,7 +828,7 @@
 </div>
 <ol start="27">
 <li class="lvl-4">
-<p><code>char(* const[2])[3]</code> 的类型是（　　）</p>
+<p><code>char (* const[2])[3]</code> 的类型是（　　）</p>
 </li>
 </ol>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 20px;font-size: 13px">
@@ -918,7 +918,7 @@
 <p>有 <code>int a[2][3] = {0}; int b[2] = {0}</code>，列出语句 <code>a[0][0] = b[0];</code> 中所有的左值。</p>
 </li>
 <li class="lvl-3">
-<p>【类 2025 Q3】假设编译器支持 <code>aligned(N)</code> 中的 <code>N &gt; Fundamental Alignment</code>，现有如下结构体：</p>
+<p>【类 2025 Q3】现有如下结构体：</p>
 </li>
 </ol>
 <figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">stru</span> {</span></span><br><span class="line">  <span class="type">char</span> a;</span><br><span class="line">  <span class="type">short</span> b;</span><br><span class="line">  <span class="type">int</span> c[<span class="number">10</span>];</span><br><span class="line">  <span class="type">double</span> d;</span><br><span class="line">} s;</span><br></pre></td></tr></tbody></table></figure>

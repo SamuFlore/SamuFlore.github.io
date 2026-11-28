@@ -11550,13 +11550,18 @@ table a:not([class]):has(img):hover {
 }
 @media print {
   @page {
-    margin: 1.6cm;
+    margin: 10mm;
   }
   html {
+    height: auto;
+    width: auto;
+    overflow: visible;
     background: #fff !important;
     color-scheme: light;
   }
   body {
+    margin: 0;
+    padding: 0;
     background: #fff !important;
     --background: #fff;
     --block: #f6f6f6;
@@ -11589,6 +11594,7 @@ table a:not([class]):has(img):hover {
     width: auto;
     max-width: none;
     margin: 0;
+    padding: 0;
     font-size: inherit;
   }
   .l_main {
@@ -11611,9 +11617,13 @@ table a:not([class]):has(img):hover {
     margin: 0 0 1.5rem;
   }
   .md-text.content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
     max-width: none;
     padding: 0 0 2rem;
     overflow: visible;
+    overflow-wrap: anywhere;
     color: var(--text-p1);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -11642,12 +11652,34 @@ table a:not([class]):has(img):hover {
     page-break-inside: avoid;
   }
   .md-text.content .md-table-scroll,
-  .md-text.content table:not([class]) {
+  .md-text.content table:not([class]),
+  .md-text.content .tag-plugin.table,
+  .md-text.content .highlight,
+  .md-text.content .highlight > table,
+  .md-text.content pre {
     overflow: visible;
   }
-  .md-text.content table:not([class]) {
+  .md-text.content table:not([class]),
+  .md-text.content .tag-plugin.table table,
+  .md-text.content .highlight > table {
     display: table;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .md-text.content th,
+  .md-text.content td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .md-text.content pre,
+  .md-text.content pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .md-text.content .highlight .gutter {
+    width: 2.5em;
   }
   .md-text.content img {
     max-width: 100%;
