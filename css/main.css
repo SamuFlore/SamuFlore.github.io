@@ -11550,7 +11550,7 @@ table a:not([class]):has(img):hover {
 }
 @media print {
   @page {
-    margin: 10mm;
+    margin: 14mm;
   }
   html {
     height: auto;
@@ -11641,6 +11641,9 @@ table a:not([class]):has(img):hover {
   .md-text.content li {
     orphans: 3;
     widows: 3;
+  }
+  .md-text.content ol {
+    padding-inline-start: 3em;
   }
   .md-text.content pre,
   .md-text.content table,
