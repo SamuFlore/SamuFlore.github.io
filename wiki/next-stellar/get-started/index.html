@@ -793,7 +793,7 @@
       utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
 
       const path = el.getAttribute('comment_id') ?? decodeURI(window.location.pathname);
-      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"auto","reaction":true,"locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
+      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"auto","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
         el: '#waline_container',
         path: path,
         
