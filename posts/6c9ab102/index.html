@@ -142,6 +142,14 @@
           text-decoration-thickness: 1.5px;
           text-underline-offset: 0.24em;
         }
+        #start :is(
+          button, [role="button"], summary, a.button, a[onclick]:not([href]),
+          nav a, .toc a.toc-link, .bread-nav a.breadcrumb, .bread-nav a.breadcrumb-link,
+          .nav-tabs a, .tag-plugin.navbar a, .dropdown-menu a
+        ) {
+          -webkit-user-select: none;
+          user-select: none;
+        }
       </style>
       <script src="https://hypothes.is/embed.js" async></script>
 
