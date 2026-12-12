@@ -122,10 +122,10 @@
     line-height: 1.85;
     letter-spacing: 0.04em;
   }
-  /* Stellar 1.44.0 默认在移动端把根字号增加 2px，这里保持为 16px。 */
+  /* 手机端字号优先于异步加载的组件样式。 */
   @media screen and (max-width: 667px) {
-    :root {
-      --fs-root: 16px;
+    html:root {
+      --fs-root: 15px;
     }
   }
   .widgets .widget-wrapper.user-card.author p.username {

@@ -124,10 +124,10 @@
     line-height: 1.85;
     letter-spacing: 0.04em;
   }
-  /* Stellar 1.44.0 默认在移动端把根字号增加 2px，这里保持为 16px。 */
+  /* 手机端字号优先于异步加载的组件样式。 */
   @media screen and (max-width: 667px) {
-    :root {
-      --fs-root: 16px;
+    html:root {
+      --fs-root: 15px;
     }
   }
   .widgets .widget-wrapper.user-card.author p.username {
@@ -492,10 +492,10 @@
 <h2 id="Copy">Copy</h2>
 <p>单行可复制文字。</p>
 <figure class="highlight md"><figcaption><span>样例</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">{% copy curl -s https://sh.xaox.cc/install | sh %}</span><br><span class="line">{% copy git:https xaoxuu.com/hexo-theme-stellar prefix:HTTPS %}</span><br><span class="line">{% copy git:ssh xaoxuu.com/hexo-theme-stellar prefix:SSH %}</span><br><span class="line">{% copy git:gh xaoxuu.com/hexo-theme-stellar %}</span><br></pre></td></tr></tbody></table></figure>
-<div class="tag-plugin copy"><input class="copy-area" id="copy_19" value="curl -s https://sh.xaox.cc/install | sh"><button class="copy-btn" onclick="util.copy(&quot;copy_19&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
-<div class="tag-plugin copy"><span>HTTPS</span><input class="copy-area" id="copy_20" value="https://github.com/xaoxuu.com/hexo-theme-stellar.git"><button class="copy-btn" onclick="util.copy(&quot;copy_20&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
-<div class="tag-plugin copy"><span>SSH</span><input class="copy-area" id="copy_21" value="git@github.com:SamuFlore/BUAA_OOPre_2025.git"><button class="copy-btn" onclick="util.copy(&quot;copy_21&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
-<div class="tag-plugin copy"><input class="copy-area" id="copy_22" value="gh repo clone SamuFlore/BUAA_OOPre_2025"><button class="copy-btn" onclick="util.copy(&quot;copy_22&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><input class="copy-area" id="copy_20" value="curl -s https://sh.xaox.cc/install | sh"><button class="copy-btn" onclick="util.copy(&quot;copy_20&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>HTTPS</span><input class="copy-area" id="copy_21" value="https://github.com/xaoxuu.com/hexo-theme-stellar.git"><button class="copy-btn" onclick="util.copy(&quot;copy_21&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>SSH</span><input class="copy-area" id="copy_22" value="git@github.com:SamuFlore/BUAA_OOPre_2025.git"><button class="copy-btn" onclick="util.copy(&quot;copy_22&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><input class="copy-area" id="copy_23" value="gh repo clone SamuFlore/BUAA_OOPre_2025"><button class="copy-btn" onclick="util.copy(&quot;copy_23&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <div class="tag-plugin colorful note"><div class="title"><strong><p>注意</p>
 </strong></div><div class="body"><p>输入 <code>git:xxx</code> 并给出仓库名即可自动生成链接。</p></div></div>
 <h2 id="Radio">Radio</h2>
@@ -1068,7 +1068,7 @@
     if (!el) return;
 
     function load_waline() {
-      utils.css('/css/comments/waline.css?v=1.44.0');
+      utils.css('/css/comments/waline.css?v=1.44.0&rev=20261213');
       utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css');
       utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
 
