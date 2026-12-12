@@ -136,7 +136,14 @@
     font-size: 20px;
   }
 </style>
-<script src="https://hypothes.is/embed.js" async></script>
+<style id="hypothesis-highlight-style">
+        .hypothesis-highlights-always-on #start .md-text.content .hypothesis-highlight:not(.is-transparent) {
+          background-color: transparent !important;
+          text-decoration: underline dashed #7777AA;
+          text-underline-offset: 0.18em;
+        }
+      </style>
+      <script src="https://hypothes.is/embed.js" async></script>
 
   <!-- icons.yml 驱动的 CSS 装饰图标 -->
   
