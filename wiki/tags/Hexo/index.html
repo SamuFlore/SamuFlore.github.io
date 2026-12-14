@@ -18,7 +18,16 @@
 </script>
 
 
-<link rel="preload" as="image" href="https://api.elaina.cat/random/" fetchpriority="low">
+<style>
+  html.stellar-defer-backgrounds body > .sitebg,
+  html.stellar-defer-backgrounds .l_left .sidebg { background-image: none; }
+</style>
+<script>
+  document.documentElement.classList.add('stellar-defer-backgrounds');
+  window.addEventListener('load', function () {
+    document.documentElement.classList.remove('stellar-defer-backgrounds');
+  }, { once: true });
+</script>
 
 
   <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
@@ -145,7 +154,7 @@
   --icon-loading: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221em%22%20height%3D%221em%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%22.67%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%22.33%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%220%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3C%2Fsvg%3E");
 }</style>
   
-<!-- hexo injector head_end start --><link rel="stylesheet" href="/lib/katex/katex.min.css"><!-- hexo injector head_end end --></head>
+<!-- hexo injector head_end start --><link media="print" onload="this.media='all'" rel="stylesheet" href="/lib/katex/katex.min.css"><noscript><link rel="stylesheet" href="/lib/katex/katex.min.css"></noscript><!-- hexo injector head_end end --></head>
 <body><div class="sitebg"><div class="siteblur"></div></div><div id="l_cover"></div><div class="l_body index" id="start" layout="index_wiki" type="undefined" ><aside class="l_left" data-ui-surface="glass"><div class="sidebg"></div><div class="leftbar-container">
 
 

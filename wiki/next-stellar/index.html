@@ -18,7 +18,16 @@
 </script>
 
 
-<link rel="preload" as="image" href="https://api.elaina.cat/random/" fetchpriority="low">
+<style>
+  html.stellar-defer-backgrounds body > .sitebg,
+  html.stellar-defer-backgrounds .l_left .sidebg { background-image: none; }
+</style>
+<script>
+  document.documentElement.classList.add('stellar-defer-backgrounds');
+  window.addEventListener('load', function () {
+    document.documentElement.classList.remove('stellar-defer-backgrounds');
+  }, { once: true });
+</script>
 
 
   <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
@@ -147,7 +156,7 @@
   --icon-loading: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221em%22%20height%3D%221em%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%22.67%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%22.33%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2212%22%20r%3D%220%22%20fill%3D%22currentColor%22%3E%3Canimate%20attributeName%3D%22r%22%20begin%3D%220%22%20calcMode%3D%22spline%22%20dur%3D%221.5s%22%20keySplines%3D%220.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%3B0.2%200.2%200.4%200.8%22%20repeatCount%3D%22indefinite%22%20values%3D%220%3B2%3B0%3B0%22%2F%3E%3C%2Fcircle%3E%3C%2Fsvg%3E");
 }</style>
   
-<!-- hexo injector head_end start --><link rel="stylesheet" href="/lib/katex/katex.min.css"><!-- hexo injector head_end end --></head>
+<!-- hexo injector head_end start --><link media="print" onload="this.media='all'" rel="stylesheet" href="/lib/katex/katex.min.css"><noscript><link rel="stylesheet" href="/lib/katex/katex.min.css"></noscript><!-- hexo injector head_end end --></head>
 <body><div class="sitebg"><div class="siteblur"></div></div><div id="l_cover"><div class="l_cover wiki wiki-hero without-preview"><div class="wiki-cover-background galaxy" aria-hidden="true"><canvas data-galaxy-params="{&quot;density&quot;:2,&quot;starSpeed&quot;:2,&quot;hueShift&quot;:140,&quot;mouseRepulsion&quot;:true}"></canvas><div class="wiki-cover-background-overlay"></div></div><div class="wiki-cover-layout" data-text-adaptive="split" style="--adaptive-background:#000000"><nav class="wiki-navbar" aria-label="SamuFlore"><a class="wiki-navbar-home" href="&#x2F;">SamuFlore</a></nav><article class="cover-wrap wiki-cover-content"><section class="wiki-cover-intro"><a class="wiki-cover-release ds-ghinfo is-loading" data-project-name="从 NexT 到 Stellar" data-repo="SamuFlore&#x2F;from-next-to-stellar" data-api="https://api.github.com/repos/SamuFlore&#x2F;from-next-to-stellar/tags" index="0" target="_blank" rel="external nofollow noopener noreferrer"><span class="wiki-cover-release-value"><span type="text" id="latest-tag-name"></span></span></a><h1 class="cover-title" data-text-adaptive="contrast">从 NexT 到 Stellar</h1><div class="description">从 NexT 到 Stellar 的旅程，探索博客主题的演变与创新。</div><div class="wiki-cover-actions"><a class="button wiki-cover-source card-hover card-hover--spotlight" href="https://github.com/SamuFlore&#x2F;from-next-to-stellar" target="_blank" rel="external nofollow noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:github" aria-hidden="true"></svg><span>源码</span></a><a class="button card-hover card-hover--spotlight" href="#start"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:documents" aria-hidden="true"></svg><span>文档</span></a></div></section></article></div></div></div><div class="l_body content" id="start" layout="page" type="tech" ><aside class="l_left" data-ui-surface="glass"><div class="sidebg"></div><div class="leftbar-container">
 
 

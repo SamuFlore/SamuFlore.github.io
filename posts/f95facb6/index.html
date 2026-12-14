@@ -18,7 +18,16 @@
 </script>
 
 
-<link rel="preload" as="image" href="https://api.elaina.cat/random/" fetchpriority="low">
+<style>
+  html.stellar-defer-backgrounds body > .sitebg,
+  html.stellar-defer-backgrounds .l_left .sidebg { background-image: none; }
+</style>
+<script>
+  document.documentElement.classList.add('stellar-defer-backgrounds');
+  window.addEventListener('load', function () {
+    document.documentElement.classList.remove('stellar-defer-backgrounds');
+  }, { once: true });
+</script>
 
 
   <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
