@@ -4269,6 +4269,9 @@ article.md-text.content+.related-wrap {
   min-height: 150px;
   position: relative;
 }
+.related-wrap#comments .cmt-body.waline {
+  min-height: 36rem;
+}
 .related-wrap#comments .cmt-body .lazy-icon {
   position: absolute;
   top: 60px;
