@@ -163,21 +163,40 @@ function applyToElement(el) {
 
 var adaptiveTextElements = [];
 var appliedElements = new WeakSet();
+var startedElements = new WeakSet();
+var adaptiveTextObserver = typeof IntersectionObserver === 'function'
+  ? new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      startedElements.add(entry.target);
+      applyToElement(entry.target);
+    });
+  }, { rootMargin: '500px 0px' })
+  : null;
 
 function applyAdaptiveText(elements) {
   if (!window.stellar || !window.stellar.color || !elements || elements.length === 0) {
     return;
   }
   adaptiveTextElements = Array.prototype.slice.call(elements);
-  for (var i = 0; i < elements.length; i++) {
-    applyToElement(elements[i]);
-  }
+  adaptiveTextElements.forEach(function (el) {
+    // 轮播仍提前完成取色，避免切换后才更新标题颜色。
+    if (adaptiveTextObserver && !el.closest('.pin-slider') && !startedElements.has(el)) {
+      adaptiveTextObserver.observe(el);
+      return;
+    }
+    startedElements.add(el);
+    applyToElement(el);
+  });
 }
 
 // 主题明暗切换时重算：透明背景图的合成背景随 data-theme 变化，颜色需重新计算
 if (window.MutationObserver && document.documentElement) {
   new MutationObserver(function () {
-    applyAdaptiveText(adaptiveTextElements);
+    adaptiveTextElements.forEach(function (el) {
+      if (startedElements.has(el)) applyToElement(el);
+    });
     if (typeof window.refreshPinNavColor === 'function') {
       window.refreshPinNavColor();
     }

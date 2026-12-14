@@ -60,15 +60,15 @@
 <meta property="article:tag" content="桃月">
 <meta property="article:tag" content="OS">
 <meta property="article:tag" content="Pre">
+<meta property="article:tag" content="Makefile">
+<meta property="article:tag" content="Shell">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="Vim">
-<meta property="article:tag" content="Shell">
-<meta property="article:tag" content="Makefile">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://www.runoob.com/wp-content/uploads/2014/08/rwx-standard-unix-permission-bits.png"><meta name="twitter:title" content="[BUAA OS Pre]Hello, Linux!">
   
   
-  <meta name="keywords" content="桃月,OS,Pre,Linux,Vim,Shell,Makefile">
+  <meta name="keywords" content="桃月,OS,Pre,Makefile,Shell,Linux,Vim">
 
   <!-- feed -->
   
@@ -92,7 +92,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp"},"dateCreated":"2026-03-01T21:09:49+08:00","dateModified":"2026-04-09T23:01:21+08:00","datePublished":"2026-03-01T21:09:49+08:00","description":"工欲善其事，必先利其器。","headline":"[BUAA OS Pre]Hello, Linux!","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/5069adfd/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar-small.webp"}},"url":"https://samuflore.top/posts/5069adfd/","keywords":"桃月, OS, Pre, Linux, Vim, Shell, Makefile","thumbnailUrl":"https://www.runoob.com/wp-content/uploads/2014/08/rwx-standard-unix-permission-bits.png","image":["https://www.runoob.com/wp-content/uploads/2014/08/rwx-standard-unix-permission-bits.png"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp"},"dateCreated":"2026-03-01T21:09:49+08:00","dateModified":"2026-04-09T23:01:21+08:00","datePublished":"2026-03-01T21:09:49+08:00","description":"工欲善其事，必先利其器。","headline":"[BUAA OS Pre]Hello, Linux!","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/5069adfd/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar-small.webp"}},"url":"https://samuflore.top/posts/5069adfd/","keywords":"桃月, OS, Pre, Makefile, Shell, Linux, Vim","thumbnailUrl":"https://www.runoob.com/wp-content/uploads/2014/08/rwx-standard-unix-permission-bits.png","image":["https://www.runoob.com/wp-content/uploads/2014/08/rwx-standard-unix-permission-bits.png"]}</script>
   <link rel="preload" href="/fonts/Torus-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/GenKiMin2TC.css?v=20261019-swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/GenKiMin2TC.css?v=20261019-swap"></noscript><link rel="stylesheet" href="/fonts/MonaspaceArgon.css?v=20261110-woff2"><style>
   @font-face {
     font-family: 'Torus';
@@ -919,7 +919,7 @@
 <p>然后创建 <code>test.h</code></p>
 <figure class="highlight c"><figcaption><span>test.h</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Pair</span> {</span></span><br><span class="line">    <span class="type">int</span> a;</span><br><span class="line">    <span class="type">int</span> b;</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
 <p>保存并退出 Vim，执行：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_1" value="ctags -R *"><button class="copy-btn" onclick="util.copy(&quot;copy_1&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_9" value="ctags -R *"><button class="copy-btn" onclick="util.copy(&quot;copy_9&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>目录下出现了 <code>tags</code> 这个文件——符号名索引。</p>
 <p>现在使用 Vim 打开 <code>hello.c</code> 文件，将光标移动到 <code>a</code> 或 <code>b</code> 处，按下 <kbd>⌃ Ctrl</kbd> + <kbd>]</kbd> 就可以跳转到结构体中 <code>a</code> 或 <code>b</code> 的定义处。再按下 <kbd>⌃ Ctrl</kbd> + <kbd>o</kbd> 就可以返回跳转前的位置。</p>
 <h3 id="tmux">tmux</h3>
@@ -963,7 +963,7 @@
 <div class="tag-plugin colorful note"><div class="title">注意</div><div class="body"><p>Linux 中没有扩展名的概念。</p></div></div>
 <p>执行时，使用 <code>./文件名</code>。<br>
 使用 <code>touch</code> 命令创建的文件默认是没有执行执行权限的，需要手动添加：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_2" value="chmod +x 文件名"><button class="copy-btn" onclick="util.copy(&quot;copy_2&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_10" value="chmod +x 文件名"><button class="copy-btn" onclick="util.copy(&quot;copy_10&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <h3 id="Bash-Shell-语法基础">Bash Shell 语法基础</h3>
 <h4 id="Hello-world！">Hello, world！</h4>
 <figure class="highlight bash"><figcaption><span>hello.sh</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line"><span class="comment"># My first Shell script!</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">"Hello, world!"</span></span><br></pre></td></tr></tbody></table></figure>
@@ -988,7 +988,7 @@
 <p>在<mark class="tag-plugin colorful mark" color="yellow">双引号</mark>包裹的字符串内输入 <code>$1</code>, <code>$2</code> 等等，这些变量将通过命令行来传递，例如：</p>
 <figure class="highlight bash"><figcaption><span>hello.sh</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line">str=<span class="string">"Hello, World! My name is <span class="variable">$1</span>."</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">${str}</span></span><br></pre></td></tr></tbody></table></figure>
 <p>执行命令：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_3" value="./hello.sh Seym"><button class="copy-btn" onclick="util.copy(&quot;copy_3&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_11" value="./hello.sh Seym"><button class="copy-btn" onclick="util.copy(&quot;copy_11&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>会看到输出 <code>Hello, World! My name is Seym.</code>。</p>
 <div class="tag-plugin colorful note"><div class="title">提示</div><div class="body"><p>第一个参量对应的变量叫 <code>$1</code>，第二个叫 <code>$2</code>，以此类推。</p></div></div>
 <h4 id="条件和循环">条件和循环</h4>
@@ -1008,7 +1008,7 @@
 <figure class="highlight bash"><figcaption><span>函数的定义方式</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="function"><span class="title">fun_name</span></span>() {</span><br><span class="line">    body...</span><br><span class="line">    <span class="built_in">return</span> int_value;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <div class="tag-plugin colorful note"><div class="title">提示</div><div class="body"><p><code>function</code> 和 <code>()</code> 二者可以省略一个。返回语句是可选的。<code>int_value</code> 是一个 <code>[0, 255]</code> 的整数，返回其他值是未定义行为。</p></div></div>
 <p>函数的调用方法如下：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_4" value="func_name param1 param2 ... paramN"><button class="copy-btn" onclick="util.copy(&quot;copy_4&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_12" value="func_name param1 param2 ... paramN"><button class="copy-btn" onclick="util.copy(&quot;copy_12&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>第 N 个参数在函数体内用 <code>$N</code> 获取，不需要在函数开头声明。写成 <code>${N}</code> 是最好的。函数的返回值在函数调用之后用 <code>$?</code> 来获取。</p>
 <div class="tag-plugin colorful note"><div class="title">提示</div><div class="body"><p>使用 <code>$#</code> 来获取参数的个数，使用 <code>$*</code> 来获取所有参数。</p></div></div>
 <h4 id="sed">sed</h4>
@@ -1038,7 +1038,7 @@
 <p>以上是将 <code>command1</code> 的输出传给 <code>command2</code> 的输入，以此类推。</p>
 </article>
 
-<div class="article-tags"><a class="tag" href="/tags/%E6%A1%83%E6%9C%88/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>桃月</a><a class="tag" href="/tags/OS/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>OS</a><a class="tag" href="/tags/Pre/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Pre</a><a class="tag" href="/tags/Linux/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Linux</a><a class="tag" href="/tags/Vim/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Vim</a><a class="tag" href="/tags/Shell/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Shell</a><a class="tag" href="/tags/Makefile/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Makefile</a></div>
+<div class="article-tags"><a class="tag" href="/tags/%E6%A1%83%E6%9C%88/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>桃月</a><a class="tag" href="/tags/OS/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>OS</a><a class="tag" href="/tags/Pre/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Pre</a><a class="tag" href="/tags/Makefile/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Makefile</a><a class="tag" href="/tags/Shell/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Shell</a><a class="tag" href="/tags/Linux/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Linux</a><a class="tag" href="/tags/Vim/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Vim</a></div>
 
 <div class="article-footer">
     <section id="license">
@@ -1484,7 +1484,7 @@
 <!-- optional -->
 
   <script type="module">
-  import { init } from 'https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js';
+  import { init } from '/js/vendor/waline/3.16.3/waline.js';
 
   
   function initWaline() {
@@ -1493,11 +1493,11 @@
 
     function load_waline() {
       utils.css('/css/comments/waline.css?v=1.44.0&rev=20261214');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
+      utils.css('/js/vendor/waline/3.16.3/waline.css');
+      utils.css('/js/vendor/waline/3.16.3/waline-meta.css');
 
       const path = el.getAttribute('comment_id') ?? decodeURI(window.location.pathname);
-      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
+      const waline = init(Object.assign({"js":"/js/vendor/waline/3.16.3/waline.js","css":"/js/vendor/waline/3.16.3/waline.css","meta_css":"/js/vendor/waline/3.16.3/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
         el: '#waline_container',
         path: path,
         
@@ -1557,51 +1557,74 @@
     css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
     js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
   };
-  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
-  const isGlobal = ctx.fancybox.mode === 'global';
-  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
-  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
-  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = isGlobal;
-  if (!needFancybox) {
-    needFancybox = document.querySelectorAll(selector).length !== 0;
-    if (!needFancybox) {
-      // 图片型评论系统容器：评论区图片小图需要 fancybox
-      const withFancybox = document.getElementsByClassName('with-fancybox');
-      if (withFancybox != undefined && withFancybox.length > 0) {
-        needFancybox = true;
-      }
-    }
-    if (!needFancybox) {
-      // 动态数据服务：memos 渲染的图片需要 fancybox
-      const memos = document.getElementsByClassName('ds-memos');
-      if (memos != undefined && memos.length > 0) {
-        needFancybox = true;
-      }
-    }
-  }
-  if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      if (isGlobal) {
-        // 全局模式：正文所有非内联图片均可弹窗
-        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
-      }
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
+  (() => {
+    const isGlobal = ctx.fancybox.mode === 'global';
+    // 评论区只绑定评论正文图片，排除表情和编辑器。
+    let selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+    if (ctx.fancybox.selector) selector += `, ${ctx.fancybox.selector}`;
+    if (isGlobal) selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+
+    function loadFancybox() {
+      utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
+      utils.css(ctx.fancybox.css);
+      return utils.js(ctx.fancybox.js, { defer: true }).then(() => {
+        Fancybox.bind(selector, {
+          hideScrollbar: false,
+          Thumbs: { autoStart: false },
+          caption: (fancybox, slide) => slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        });
+      }).catch(error => {
+        console.error('[Fancybox] 加载失败:', error);
       });
-    })
-  }
+    }
+
+    if (isGlobal || document.querySelector(selector)) {
+      loadFancybox();
+      return;
+    }
+
+    const containers = document.querySelectorAll('.with-fancybox, .ds-memos');
+    if (containers.length === 0) return;
+    if (typeof MutationObserver !== 'function') {
+      loadFancybox();
+      return;
+    }
+
+    let loading;
+    let pendingClick;
+    const observer = new MutationObserver(() => {
+      if (Array.from(containers).some(container => container.querySelector(selector))) startLoading();
+    });
+
+    function startLoading() {
+      if (loading) return;
+      observer.disconnect();
+      loading = loadFancybox().then(() => {
+        document.removeEventListener('click', handleClick, true);
+        if (pendingClick?.isConnected) pendingClick.click();
+      });
+    }
+
+    // 动态图片出现后立即加载。若图先被点击，等绑定就绪后补发该次点击。
+    function handleClick(event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target.closest?.(selector);
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pendingClick = event.target;
+      startLoading();
+    }
+
+    containers.forEach(container => observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'data-fancybox', 'atk-emoticon']
+    }));
+    document.addEventListener('click', handleClick, true);
+  })();
 </script>
 <script>
   stellar.initPlugin(() => {
@@ -1651,7 +1674,7 @@
   stellar.initPlugin(() => {
     const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
     if (els.length === 0) return;
-    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js?rev=20261214')).then(() => {
       if (typeof applyAdaptiveText === 'function') {
         applyAdaptiveText(els);
       }

@@ -958,7 +958,7 @@
 <!-- optional -->
 
   <script type="module">
-  import { init } from 'https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js';
+  import { init } from '/js/vendor/waline/3.16.3/waline.js';
 
   
   function initWaline() {
@@ -967,11 +967,11 @@
 
     function load_waline() {
       utils.css('/css/comments/waline.css?v=1.44.0&rev=20261214');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
+      utils.css('/js/vendor/waline/3.16.3/waline.css');
+      utils.css('/js/vendor/waline/3.16.3/waline-meta.css');
 
       const path = el.getAttribute('comment_id') ?? decodeURI(window.location.pathname);
-      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
+      const waline = init(Object.assign({"js":"/js/vendor/waline/3.16.3/waline.js","css":"/js/vendor/waline/3.16.3/waline.css","meta_css":"/js/vendor/waline/3.16.3/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
         el: '#waline_container',
         path: path,
         
@@ -1031,51 +1031,74 @@
     css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
     js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
   };
-  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
-  const isGlobal = ctx.fancybox.mode === 'global';
-  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
-  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
-  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = isGlobal;
-  if (!needFancybox) {
-    needFancybox = document.querySelectorAll(selector).length !== 0;
-    if (!needFancybox) {
-      // 图片型评论系统容器：评论区图片小图需要 fancybox
-      const withFancybox = document.getElementsByClassName('with-fancybox');
-      if (withFancybox != undefined && withFancybox.length > 0) {
-        needFancybox = true;
-      }
-    }
-    if (!needFancybox) {
-      // 动态数据服务：memos 渲染的图片需要 fancybox
-      const memos = document.getElementsByClassName('ds-memos');
-      if (memos != undefined && memos.length > 0) {
-        needFancybox = true;
-      }
-    }
-  }
-  if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      if (isGlobal) {
-        // 全局模式：正文所有非内联图片均可弹窗
-        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
-      }
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
+  (() => {
+    const isGlobal = ctx.fancybox.mode === 'global';
+    // 评论区只绑定评论正文图片，排除表情和编辑器。
+    let selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+    if (ctx.fancybox.selector) selector += `, ${ctx.fancybox.selector}`;
+    if (isGlobal) selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+
+    function loadFancybox() {
+      utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
+      utils.css(ctx.fancybox.css);
+      return utils.js(ctx.fancybox.js, { defer: true }).then(() => {
+        Fancybox.bind(selector, {
+          hideScrollbar: false,
+          Thumbs: { autoStart: false },
+          caption: (fancybox, slide) => slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        });
+      }).catch(error => {
+        console.error('[Fancybox] 加载失败:', error);
       });
-    })
-  }
+    }
+
+    if (isGlobal || document.querySelector(selector)) {
+      loadFancybox();
+      return;
+    }
+
+    const containers = document.querySelectorAll('.with-fancybox, .ds-memos');
+    if (containers.length === 0) return;
+    if (typeof MutationObserver !== 'function') {
+      loadFancybox();
+      return;
+    }
+
+    let loading;
+    let pendingClick;
+    const observer = new MutationObserver(() => {
+      if (Array.from(containers).some(container => container.querySelector(selector))) startLoading();
+    });
+
+    function startLoading() {
+      if (loading) return;
+      observer.disconnect();
+      loading = loadFancybox().then(() => {
+        document.removeEventListener('click', handleClick, true);
+        if (pendingClick?.isConnected) pendingClick.click();
+      });
+    }
+
+    // 动态图片出现后立即加载。若图先被点击，等绑定就绪后补发该次点击。
+    function handleClick(event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target.closest?.(selector);
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pendingClick = event.target;
+      startLoading();
+    }
+
+    containers.forEach(container => observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'data-fancybox', 'atk-emoticon']
+    }));
+    document.addEventListener('click', handleClick, true);
+  })();
 </script>
 <script>
   stellar.initPlugin(() => {
@@ -1125,7 +1148,7 @@
   stellar.initPlugin(() => {
     const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
     if (els.length === 0) return;
-    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js?rev=20261214')).then(() => {
       if (typeof applyAdaptiveText === 'function') {
         applyAdaptiveText(els);
       }

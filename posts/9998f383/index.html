@@ -773,11 +773,11 @@
   </div></div>
 <article class="md-text content"><h2 id="编译-Debug-版本">编译 Debug 版本</h2>
 <p>为 <code>gcc</code> 命令加入 <code>-g</code> 选项，编译 Debug 版本。</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_8" value="gcc -g hello.c -o hello"><button class="copy-btn" onclick="util.copy(&quot;copy_8&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_1" value="gcc -g hello.c -o hello"><button class="copy-btn" onclick="util.copy(&quot;copy_1&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>之后就可以使用 GDB 来调试程序了。为 GDB 指定要运行的程序的方法有两种：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_9" value="gdb hello"><button class="copy-btn" onclick="util.copy(&quot;copy_9&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_2" value="gdb hello"><button class="copy-btn" onclick="util.copy(&quot;copy_2&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>或</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_10" value="gdb"><button class="copy-btn" onclick="util.copy(&quot;copy_10&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_3" value="gdb"><button class="copy-btn" onclick="util.copy(&quot;copy_3&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>进入 GDB 交互界面后，使用 <code>file &lt;executable&gt;</code> 指令加载可执行文件：</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(gdb) file hello</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="执行程序">执行程序</h3>
@@ -791,14 +791,14 @@
 <p>考虑下面这个 <code>echo</code> 程序：</p>
 <figure class="highlight c"><figcaption><span>echo.c</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// echo.c</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">usage</span><span class="params">()</span> {</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"usage: echo &lt;string&gt;\n"</span>);</span><br><span class="line">    <span class="built_in">exit</span>(<span class="number">-1</span>);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">char</span> *argv[])</span> {</span><br><span class="line">    <span class="keyword">if</span> (argc != <span class="number">2</span>) {</span><br><span class="line">        usage();</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"%s\n"</span>, argv[<span class="number">1</span>]);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>编译 Debug 版本：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_11" value="gcc -g echo.c -o echo"><button class="copy-btn" onclick="util.copy(&quot;copy_11&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_4" value="gcc -g echo.c -o echo"><button class="copy-btn" onclick="util.copy(&quot;copy_4&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>这个 <code>echo</code> 可执行文件需要传入一个参数，我们仍然有两种方法：</p>
 <ul class="lvl-0">
 <li class="lvl-2">
 <p>在命令行中传入参数：</p>
 </li>
 </ul>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_12" value="gdb --agrs ./echo hello, world"><button class="copy-btn" onclick="util.copy(&quot;copy_12&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_5" value="gdb --agrs ./echo hello, world"><button class="copy-btn" onclick="util.copy(&quot;copy_5&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <div class="tag-plugin colorful note"><div class="title">注意</div><div class="body"><p><code>--agrs</code> 选项包含了 <code>./echo</code> 这条指令，它将作为一个参数传递给可执行文件，因此必须用 <code>./echo</code> 而不是 <code>echo</code>。</p></div></div>
 <ul class="lvl-0">
 <li class="lvl-2">
@@ -1303,7 +1303,7 @@
 <!-- optional -->
 
   <script type="module">
-  import { init } from 'https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js';
+  import { init } from '/js/vendor/waline/3.16.3/waline.js';
 
   
   function initWaline() {
@@ -1312,11 +1312,11 @@
 
     function load_waline() {
       utils.css('/css/comments/waline.css?v=1.44.0&rev=20261214');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
+      utils.css('/js/vendor/waline/3.16.3/waline.css');
+      utils.css('/js/vendor/waline/3.16.3/waline-meta.css');
 
       const path = el.getAttribute('comment_id') ?? decodeURI(window.location.pathname);
-      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
+      const waline = init(Object.assign({"js":"/js/vendor/waline/3.16.3/waline.js","css":"/js/vendor/waline/3.16.3/waline.css","meta_css":"/js/vendor/waline/3.16.3/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
         el: '#waline_container',
         path: path,
         
@@ -1376,51 +1376,74 @@
     css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
     js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
   };
-  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
-  const isGlobal = ctx.fancybox.mode === 'global';
-  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
-  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
-  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = isGlobal;
-  if (!needFancybox) {
-    needFancybox = document.querySelectorAll(selector).length !== 0;
-    if (!needFancybox) {
-      // 图片型评论系统容器：评论区图片小图需要 fancybox
-      const withFancybox = document.getElementsByClassName('with-fancybox');
-      if (withFancybox != undefined && withFancybox.length > 0) {
-        needFancybox = true;
-      }
-    }
-    if (!needFancybox) {
-      // 动态数据服务：memos 渲染的图片需要 fancybox
-      const memos = document.getElementsByClassName('ds-memos');
-      if (memos != undefined && memos.length > 0) {
-        needFancybox = true;
-      }
-    }
-  }
-  if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      if (isGlobal) {
-        // 全局模式：正文所有非内联图片均可弹窗
-        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
-      }
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
+  (() => {
+    const isGlobal = ctx.fancybox.mode === 'global';
+    // 评论区只绑定评论正文图片，排除表情和编辑器。
+    let selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+    if (ctx.fancybox.selector) selector += `, ${ctx.fancybox.selector}`;
+    if (isGlobal) selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+
+    function loadFancybox() {
+      utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
+      utils.css(ctx.fancybox.css);
+      return utils.js(ctx.fancybox.js, { defer: true }).then(() => {
+        Fancybox.bind(selector, {
+          hideScrollbar: false,
+          Thumbs: { autoStart: false },
+          caption: (fancybox, slide) => slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        });
+      }).catch(error => {
+        console.error('[Fancybox] 加载失败:', error);
       });
-    })
-  }
+    }
+
+    if (isGlobal || document.querySelector(selector)) {
+      loadFancybox();
+      return;
+    }
+
+    const containers = document.querySelectorAll('.with-fancybox, .ds-memos');
+    if (containers.length === 0) return;
+    if (typeof MutationObserver !== 'function') {
+      loadFancybox();
+      return;
+    }
+
+    let loading;
+    let pendingClick;
+    const observer = new MutationObserver(() => {
+      if (Array.from(containers).some(container => container.querySelector(selector))) startLoading();
+    });
+
+    function startLoading() {
+      if (loading) return;
+      observer.disconnect();
+      loading = loadFancybox().then(() => {
+        document.removeEventListener('click', handleClick, true);
+        if (pendingClick?.isConnected) pendingClick.click();
+      });
+    }
+
+    // 动态图片出现后立即加载。若图先被点击，等绑定就绪后补发该次点击。
+    function handleClick(event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target.closest?.(selector);
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pendingClick = event.target;
+      startLoading();
+    }
+
+    containers.forEach(container => observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'data-fancybox', 'atk-emoticon']
+    }));
+    document.addEventListener('click', handleClick, true);
+  })();
 </script>
 <script>
   stellar.initPlugin(() => {
@@ -1470,7 +1493,7 @@
   stellar.initPlugin(() => {
     const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
     if (els.length === 0) return;
-    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js?rev=20261214')).then(() => {
       if (typeof applyAdaptiveText === 'function') {
         applyAdaptiveText(els);
       }

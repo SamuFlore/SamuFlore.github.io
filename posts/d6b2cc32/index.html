@@ -776,7 +776,7 @@
 <h3 id="从源代码到可执行文件">从源代码到可执行文件</h3>
 <p>以如下代码为例：</p>
 <figure class="highlight c"><figcaption><span>hello.c</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> {</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">"Hello, World!\n"</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-<div class="tag-plugin timeline"><div class="timenode" index="0"><div class="header"><span>预处理</span></div><div class="body fs14"><p>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_5" value="gcc -E hello.c -o hello.i"><button class="copy-btn" onclick="util.copy(&quot;copy_5&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行预处理操作。<p></p><p>预处理过程主要处理以 <code>#</code> 开头的预处理指令：</p><ul class="lvl-0"><li class="lvl-2"><p>展开宏定义 <code>#define</code></p></li><li class="lvl-2"><p>处理条件编译指令 <code>#if</code> <code>#ifdef</code> 等</p></li><li class="lvl-2"><p>包含文件 <code>#include</code></p></li></ul></div></div><div class="timenode" index="1"><div class="header"><span>编译</span></div><div class="body fs14"><p>产生汇编代码。<br>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_6" value="gcc -S hello.i -o hello.s"><button class="copy-btn" onclick="util.copy(&quot;copy_6&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行编译操作。<p></p></div></div><div class="timenode" index="2"><div class="header"><span>汇编</span></div><div class="body fs14"><p>将汇编代码转为机器码。<br>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_7" value="gcc -c hello.s -o hello.o"><button class="copy-btn" onclick="util.copy(&quot;copy_7&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行汇编操作。<p></p><p>此时生成的 <code>hello.o</code> 称为<ruby>目标文件<rt>object file</rt></ruby>。</p></div></div><div class="timenode" index="3"><div class="header"><span>链接</span></div><div class="body fs14"><p>简而言之，链接就是把多个目标文件的代码段放在一起、数据段放在一起，然后和一些库函数放在一起共同形成可执行文件。</p></div></div></div>
+<div class="tag-plugin timeline"><div class="timenode" index="0"><div class="header"><span>预处理</span></div><div class="body fs14"><p>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_6" value="gcc -E hello.c -o hello.i"><button class="copy-btn" onclick="util.copy(&quot;copy_6&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行预处理操作。<p></p><p>预处理过程主要处理以 <code>#</code> 开头的预处理指令：</p><ul class="lvl-0"><li class="lvl-2"><p>展开宏定义 <code>#define</code></p></li><li class="lvl-2"><p>处理条件编译指令 <code>#if</code> <code>#ifdef</code> 等</p></li><li class="lvl-2"><p>包含文件 <code>#include</code></p></li></ul></div></div><div class="timenode" index="1"><div class="header"><span>编译</span></div><div class="body fs14"><p>产生汇编代码。<br>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_7" value="gcc -S hello.i -o hello.s"><button class="copy-btn" onclick="util.copy(&quot;copy_7&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行编译操作。<p></p></div></div><div class="timenode" index="2"><div class="header"><span>汇编</span></div><div class="body fs14"><p>将汇编代码转为机器码。<br>可以使用 </p><div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_8" value="gcc -c hello.s -o hello.o"><button class="copy-btn" onclick="util.copy(&quot;copy_8&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div> 来让 gcc 只进行汇编操作。<p></p><p>此时生成的 <code>hello.o</code> 称为<ruby>目标文件<rt>object file</rt></ruby>。</p></div></div><div class="timenode" index="3"><div class="header"><span>链接</span></div><div class="body fs14"><p>简而言之，链接就是把多个目标文件的代码段放在一起、数据段放在一起，然后和一些库函数放在一起共同形成可执行文件。</p></div></div></div>
 <h3 id="变量的存储类别">变量的存储类别</h3>
 <p><ruby>存储类别<rt>storage class</rt></ruby>用来描述 C 中变量或函数的一些特征，包括存储期、作用域、链接属性。</p>
 <h4 id="存储期">存储期</h4>
@@ -1359,7 +1359,7 @@
 <!-- optional -->
 
   <script type="module">
-  import { init } from 'https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js';
+  import { init } from '/js/vendor/waline/3.16.3/waline.js';
 
   
   function initWaline() {
@@ -1368,11 +1368,11 @@
 
     function load_waline() {
       utils.css('/css/comments/waline.css?v=1.44.0&rev=20261214');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css');
-      utils.css('https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css');
+      utils.css('/js/vendor/waline/3.16.3/waline.css');
+      utils.css('/js/vendor/waline/3.16.3/waline-meta.css');
 
       const path = el.getAttribute('comment_id') ?? decodeURI(window.location.pathname);
-      const waline = init(Object.assign({"js":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.js","css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css","meta_css":"https://gcore.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
+      const waline = init(Object.assign({"js":"/js/vendor/waline/3.16.3/waline.js","css":"/js/vendor/waline/3.16.3/waline.css","meta_css":"/js/vendor/waline/3.16.3/waline-meta.css","serverURL":"https://waline.samuflore.top","commentCount":true,"pageview":true,"dark":"html[data-theme=\"dark\"]","reaction":true,"turnstileKey":"0x4AAAAAAGsSuiia5PwOQxHt","locale":{"placeholder":"评论将在审核通过后公示~"},"emoji":["https://gcore.jsdelivr.net/npm/@waline/emojis@1.1.0/tieba"]}, {
         el: '#waline_container',
         path: path,
         
@@ -1432,51 +1432,74 @@
     css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
     js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
   };
-  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
-  const isGlobal = ctx.fancybox.mode === 'global';
-  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
-  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
-  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = isGlobal;
-  if (!needFancybox) {
-    needFancybox = document.querySelectorAll(selector).length !== 0;
-    if (!needFancybox) {
-      // 图片型评论系统容器：评论区图片小图需要 fancybox
-      const withFancybox = document.getElementsByClassName('with-fancybox');
-      if (withFancybox != undefined && withFancybox.length > 0) {
-        needFancybox = true;
-      }
-    }
-    if (!needFancybox) {
-      // 动态数据服务：memos 渲染的图片需要 fancybox
-      const memos = document.getElementsByClassName('ds-memos');
-      if (memos != undefined && memos.length > 0) {
-        needFancybox = true;
-      }
-    }
-  }
-  if (needFancybox) {
-    utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      if (isGlobal) {
-        // 全局模式：正文所有非内联图片均可弹窗
-        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
-      }
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
+  (() => {
+    const isGlobal = ctx.fancybox.mode === 'global';
+    // 评论区只绑定评论正文图片，排除表情和编辑器。
+    let selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+    if (ctx.fancybox.selector) selector += `, ${ctx.fancybox.selector}`;
+    if (isGlobal) selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+
+    function loadFancybox() {
+      utils.css(`/css/plugins/fancybox.css?v=1.44.0`);
+      utils.css(ctx.fancybox.css);
+      return utils.js(ctx.fancybox.js, { defer: true }).then(() => {
+        Fancybox.bind(selector, {
+          hideScrollbar: false,
+          Thumbs: { autoStart: false },
+          caption: (fancybox, slide) => slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        });
+      }).catch(error => {
+        console.error('[Fancybox] 加载失败:', error);
       });
-    })
-  }
+    }
+
+    if (isGlobal || document.querySelector(selector)) {
+      loadFancybox();
+      return;
+    }
+
+    const containers = document.querySelectorAll('.with-fancybox, .ds-memos');
+    if (containers.length === 0) return;
+    if (typeof MutationObserver !== 'function') {
+      loadFancybox();
+      return;
+    }
+
+    let loading;
+    let pendingClick;
+    const observer = new MutationObserver(() => {
+      if (Array.from(containers).some(container => container.querySelector(selector))) startLoading();
+    });
+
+    function startLoading() {
+      if (loading) return;
+      observer.disconnect();
+      loading = loadFancybox().then(() => {
+        document.removeEventListener('click', handleClick, true);
+        if (pendingClick?.isConnected) pendingClick.click();
+      });
+    }
+
+    // 动态图片出现后立即加载。若图先被点击，等绑定就绪后补发该次点击。
+    function handleClick(event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target.closest?.(selector);
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pendingClick = event.target;
+      startLoading();
+    }
+
+    containers.forEach(container => observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'data-fancybox', 'atk-emoticon']
+    }));
+    document.addEventListener('click', handleClick, true);
+  })();
 </script>
 <script>
   stellar.initPlugin(() => {
@@ -1526,7 +1549,7 @@
   stellar.initPlugin(() => {
     const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
     if (els.length === 0) return;
-    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js?rev=20261214')).then(() => {
       if (typeof applyAdaptiveText === 'function') {
         applyAdaptiveText(els);
       }
