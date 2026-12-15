@@ -21,32 +21,27 @@
 </script>
 
 
-<style>
-  body > .sitebg,
-  .l_left .sidebg { transition: opacity 0.35s ease; }
-  html.stellar-defer-backgrounds body > .sitebg,
-  html.stellar-defer-backgrounds .l_left .sidebg { background-image: none; opacity: 0; }
-</style>
 <script>
-  document.documentElement.classList.add('stellar-defer-backgrounds');
   (function () {
-    function reveal() {
-      document.documentElement.classList.remove('stellar-defer-backgrounds');
-    }
-    function scheduleReveal() {
-      if (typeof requestAnimationFrame === 'function') {
-        requestAnimationFrame(reveal);
-      } else {
-        setTimeout(reveal, 0);
-      }
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', scheduleReveal, { once: true });
-    } else {
-      scheduleReveal();
-    }
+    var palettes = [["#23284F","#403D6E","#826897","#DBA29E","#F4C99E"],["#1E1A17","#3A312A","#685B50","#A09487","#CFC6BA"],["#3A404E","#A19D98","#E2D8C7","#747883","#232836"],["#0A1633","#1E3D6E","#8294A8","#EBAE7E","#E66C27"],["#0F1A30","#263953","#62687C","#B28887","#D9AB9E"],["#DFE3D3","#A6B79C","#5D765D","#223225","#090D0A"],["#F3EFD2","#E9DEA1","#CFC770","#99A454","#5B6E3B"],["#8AAEDB","#9BC79F","#487F48","#0F271A","#050807"],["#0E1A31","#2B4872","#7C9FC4","#9DBB87","#6F9658"],["#08130F","#15332F","#51664D","#A5A36E","#E3D7A4"],["#C8D5C7","#86B1AC","#3E767E","#173C4A","#0A1A24"],["#F4EAE2","#ECC8B8","#C0B7BE","#7989A7","#3E5079"],["#D6DADF","#C7CDD4","#9BA2AC","#59606B","#252A32"],["#28344F","#65637A","#C1AC9A","#BDA6A3","#8E939E"],["#1A2B4A","#476285","#B2B4AF","#CCA371","#A9733F"],["#24160F","#5D2E1C","#A45631","#D38D5C","#EAC08C"],["#C4CCD3","#D3BEB8","#E0A68F","#E28058","#D45530"],["#2A0E16","#8F302B","#BB866C","#8CBBC4","#D8D3DC"],["#10121E","#2D1827","#7C2D32","#C57B71","#E2D3CE"],["#0C0B0C","#7A2621","#D7585E","#EEB0BD","#C2C6CD"]];
+    var n = palettes.length;
+    var idx = Math.floor(Math.random() * n);
+    try {
+      var prev = parseInt(sessionStorage.getItem('Stellar.bgPalette'), 10);
+      if (n > 1 && idx === prev) idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      sessionStorage.setItem('Stellar.bgPalette', String(idx));
+    } catch (e) {}
+    var p = palettes[idx];
+    var s = document.documentElement.style;
+    for (var i = 0; i < 5; i++) s.setProperty('--bg-c' + i, p[i]);
+    var angles = [125, 135, 148, 215, 228, 315];
+    s.setProperty('--bg-angle', angles[Math.floor(Math.random() * angles.length)] + 'deg');
   })();
 </script>
+
+
+
+
 
 
   <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
@@ -76,14 +71,14 @@
 <meta property="article:published_time" content="2025-09-09T02:34:17.000Z">
 <meta property="article:modified_time" content="2026-02-24T15:11:34.761Z">
 <meta property="article:author" content="Samustach Floresein">
-<meta property="article:tag" content="菊月">
 <meta property="article:tag" content="History">
 <meta property="article:tag" content="Repost">
+<meta property="article:tag" content="菊月">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://samuflore.top/images/avatar-small.webp"><meta name="twitter:title" content="新川大陆文化史">
   
   
-  <meta name="keywords" content="菊月,History,Repost">
+  <meta name="keywords" content="History,Repost,菊月">
 
   <!-- feed -->
   
@@ -97,8 +92,8 @@
   
 
   
-  <link rel="preload" href="/css/main.css?rev=20261214-wide-layout&v=1.44.0" as="style">
-  <link rel="stylesheet" href="/css/main.css?rev=20261214-wide-layout&v=1.44.0">
+  <link rel="preload" href="/css/main.css?rev=20261215-gradient-bg&v=1.44.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?rev=20261215-gradient-bg&v=1.44.0">
   
   <link rel="preload" href="/js/utils.js?v=1.44.0" as="script">
 
@@ -108,7 +103,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp"},"dateCreated":"2025-09-09T10:34:17+08:00","dateModified":"2026-02-24T23:11:34+08:00","datePublished":"2025-09-09T10:34:17+08:00","description":"本文转载自神皇枫秀，敬请留意。","headline":"新川大陆文化史","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/10425c0c/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar-small.webp"}},"url":"https://samuflore.top/posts/10425c0c/","keywords":"菊月, History, Repost","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp"},"dateCreated":"2025-09-09T10:34:17+08:00","dateModified":"2026-02-24T23:11:34+08:00","datePublished":"2025-09-09T10:34:17+08:00","description":"本文转载自神皇枫秀，敬请留意。","headline":"新川大陆文化史","mainEntityOfPage":{"@type":"WebPage","@id":"https://samuflore.top/posts/10425c0c/"},"publisher":{"@type":"Organization","name":"Samustach Floresein","sameAs":[],"image":"https://samuflore.top/images/avatar-small.webp","logo":{"@type":"ImageObject","url":"https://samuflore.top/images/avatar-small.webp"}},"url":"https://samuflore.top/posts/10425c0c/","keywords":"History, Repost, 菊月","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"]}</script>
   <link rel="preload" href="/fonts/Torus-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/GenKiMin2TC.css?v=20261214-trim-weights" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/GenKiMin2TC.css?v=20261214-trim-weights"></noscript><style>
   @font-face {
     font-family: 'Torus';
@@ -827,7 +822,7 @@
 <p>• <strong>公元500年后</strong>：新川大陆跨文明贸易网络形成</p>
 </article>
 
-<div class="article-tags"><a class="tag" href="/tags/%E8%8F%8A%E6%9C%88/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>菊月</a><a class="tag" href="/tags/History/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>History</a><a class="tag" href="/tags/Repost/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Repost</a></div>
+<div class="article-tags"><a class="tag" href="/tags/History/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>History</a><a class="tag" href="/tags/Repost/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>Repost</a><a class="tag" href="/tags/%E8%8F%8A%E6%9C%88/"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="default:hashtag" aria-hidden="true"></svg>菊月</a></div>
 
 <div class="article-footer">
     <section id="license">
@@ -846,7 +841,7 @@
       <div class='title cap theme'>您可能感兴趣</div>
     </section>
     <section class='body'>
-    <div class="related-posts"><a class="item" href="&#x2F;posts&#x2F;9c1eb1fe&#x2F;" title="心罗外传"><span class="title">心罗外传</span><span class="excerpt">本文转载自神皇枫秀，敬请留意。</span></a><a class="item" href="&#x2F;posts&#x2F;f95facb6&#x2F;" title="[C 語言系統級編程]数值表示、常量与算术类型转换"><span class="title">[C 語言系統級編程]数值表示、常量与算术类型转换</span><span class="excerpt">从未学会 C 语言。</span></a><a class="item" href="&#x2F;posts&#x2F;e919a989&#x2F;" title="[C 語言系統級編程]对象、类型系统与内存布局"><span class="title">[C 語言系統級編程]对象、类型系统与内存布局</span><span class="excerpt">从未学会 C 语言。</span></a><a class="item" href="&#x2F;posts&#x2F;b2097b54&#x2F;" title="[八紘九野集]上海实习三十天"><span class="title">[八紘九野集]上海实习三十天</span><span class="excerpt">我已经开始幻想退休后的生活了。</span></a><a class="item" href="&#x2F;posts&#x2F;9eefdea9&#x2F;" title="序"><span class="title">序</span><span class="excerpt">“创作是并没有什么秘诀，能够交头接耳，一句话就传授给别一个的，倘不然，只要有这秘诀，就真可以登广告，收学费，开一个三天包成文豪学校了。以中国之大，或者也许会有罢，但是，这其实是骗子。”</span></a></div></section></div>
+    <div class="related-posts"><a class="item" href="&#x2F;posts&#x2F;9c1eb1fe&#x2F;" title="心罗外传"><span class="title">心罗外传</span><span class="excerpt">本文转载自神皇枫秀，敬请留意。</span></a><a class="item" href="&#x2F;posts&#x2F;188737f4&#x2F;" title="天琴集序"><span class="title">天琴集序</span><span class="excerpt">天琴集</span></a><a class="item" href="&#x2F;posts&#x2F;cb2f1325&#x2F;" title="[Repost]How To Ask Questions The Smart Way"><span class="title">[Repost]How To Ask Questions The Smart Way</span><span class="excerpt">本指南英文版版权为 Eric S. Raymond, Rick Moen 所有。</span></a><a class="item" href="&#x2F;posts&#x2F;f95facb6&#x2F;" title="[C 語言系統級編程]数值表示、常量与算术类型转换"><span class="title">[C 語言系統級編程]数值表示、常量与算术类型转换</span><span class="excerpt">从未学会 C 语言。</span></a><a class="item" href="&#x2F;posts&#x2F;9eefdea9&#x2F;" title="序"><span class="title">序</span><span class="excerpt">“创作是并没有什么秘诀，能够交头接耳，一句话就传授给别一个的，倘不然，只要有这秘诀，就真可以登广告，收学费，开一个三天包成文豪学校了。以中国之大，或者也许会有罢，但是，这其实是骗子。”</span></a></div></section></div>
 
 
   <div class="related-wrap md-text" id="comments">

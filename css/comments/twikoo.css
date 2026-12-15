@@ -3,6 +3,14 @@
   --fs-content-base: var(--fs-root);
   --fs-content: var(--fs-content-base);
   --width-main: 720px;
+  --bg-c0: #23284f;
+  --bg-c1: #403d6e;
+  --bg-c2: #826897;
+  --bg-c3: #dba29e;
+  --bg-c4: #f4c99e;
+  --bg-angle: 135deg;
+  --stellar-bg-gradient: radial-gradient(ellipse 68% 62% at 14% 18%, var(--bg-c1) 0%, transparent 72%), radial-gradient(ellipse 62% 58% at 86% 22%, var(--bg-c3) 0%, transparent 70%), radial-gradient(ellipse 58% 64% at 78% 82%, var(--bg-c4) 0%, transparent 72%), radial-gradient(ellipse 64% 56% at 22% 84%, var(--bg-c2) 0%, transparent 72%), linear-gradient(var(--bg-angle), var(--bg-c0) 0%, var(--bg-c2) 52%, var(--bg-c4) 100%);
+  --stellar-sidebg-gradient: radial-gradient(ellipse 95% 48% at 18% 16%, var(--bg-c1) 0%, transparent 75%), radial-gradient(ellipse 90% 52% at 84% 54%, var(--bg-c3) 0%, transparent 75%), radial-gradient(ellipse 95% 48% at 30% 88%, var(--bg-c4) 0%, transparent 75%), linear-gradient(168deg, var(--bg-c0) 0%, var(--bg-c2) 52%, var(--bg-c4) 100%);
   --fsh2: calc(var(--fs-content) + 11px);
   --fsh3: calc(var(--fs-content) + 7px);
   --fsh4: calc(var(--fs-content) + 4px);

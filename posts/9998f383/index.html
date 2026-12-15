@@ -21,32 +21,27 @@
 </script>
 
 
-<style>
-  body > .sitebg,
-  .l_left .sidebg { transition: opacity 0.35s ease; }
-  html.stellar-defer-backgrounds body > .sitebg,
-  html.stellar-defer-backgrounds .l_left .sidebg { background-image: none; opacity: 0; }
-</style>
 <script>
-  document.documentElement.classList.add('stellar-defer-backgrounds');
   (function () {
-    function reveal() {
-      document.documentElement.classList.remove('stellar-defer-backgrounds');
-    }
-    function scheduleReveal() {
-      if (typeof requestAnimationFrame === 'function') {
-        requestAnimationFrame(reveal);
-      } else {
-        setTimeout(reveal, 0);
-      }
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', scheduleReveal, { once: true });
-    } else {
-      scheduleReveal();
-    }
+    var palettes = [["#23284F","#403D6E","#826897","#DBA29E","#F4C99E"],["#1E1A17","#3A312A","#685B50","#A09487","#CFC6BA"],["#3A404E","#A19D98","#E2D8C7","#747883","#232836"],["#0A1633","#1E3D6E","#8294A8","#EBAE7E","#E66C27"],["#0F1A30","#263953","#62687C","#B28887","#D9AB9E"],["#DFE3D3","#A6B79C","#5D765D","#223225","#090D0A"],["#F3EFD2","#E9DEA1","#CFC770","#99A454","#5B6E3B"],["#8AAEDB","#9BC79F","#487F48","#0F271A","#050807"],["#0E1A31","#2B4872","#7C9FC4","#9DBB87","#6F9658"],["#08130F","#15332F","#51664D","#A5A36E","#E3D7A4"],["#C8D5C7","#86B1AC","#3E767E","#173C4A","#0A1A24"],["#F4EAE2","#ECC8B8","#C0B7BE","#7989A7","#3E5079"],["#D6DADF","#C7CDD4","#9BA2AC","#59606B","#252A32"],["#28344F","#65637A","#C1AC9A","#BDA6A3","#8E939E"],["#1A2B4A","#476285","#B2B4AF","#CCA371","#A9733F"],["#24160F","#5D2E1C","#A45631","#D38D5C","#EAC08C"],["#C4CCD3","#D3BEB8","#E0A68F","#E28058","#D45530"],["#2A0E16","#8F302B","#BB866C","#8CBBC4","#D8D3DC"],["#10121E","#2D1827","#7C2D32","#C57B71","#E2D3CE"],["#0C0B0C","#7A2621","#D7585E","#EEB0BD","#C2C6CD"]];
+    var n = palettes.length;
+    var idx = Math.floor(Math.random() * n);
+    try {
+      var prev = parseInt(sessionStorage.getItem('Stellar.bgPalette'), 10);
+      if (n > 1 && idx === prev) idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      sessionStorage.setItem('Stellar.bgPalette', String(idx));
+    } catch (e) {}
+    var p = palettes[idx];
+    var s = document.documentElement.style;
+    for (var i = 0; i < 5; i++) s.setProperty('--bg-c' + i, p[i]);
+    var angles = [125, 135, 148, 215, 228, 315];
+    s.setProperty('--bg-angle', angles[Math.floor(Math.random() * angles.length)] + 'deg');
   })();
 </script>
+
+
+
+
 
 
   <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.44.0" theme-name="Stellar" theme-version="1.44.0">
@@ -98,8 +93,8 @@
   
 
   
-  <link rel="preload" href="/css/main.css?rev=20261214-wide-layout&v=1.44.0" as="style">
-  <link rel="stylesheet" href="/css/main.css?rev=20261214-wide-layout&v=1.44.0">
+  <link rel="preload" href="/css/main.css?rev=20261215-gradient-bg&v=1.44.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?rev=20261215-gradient-bg&v=1.44.0">
   
   <link rel="preload" href="/js/utils.js?v=1.44.0" as="script">
 
@@ -828,11 +823,11 @@
   </div></div>
 <article class="md-text content"><h2 id="编译-Debug-版本">编译 Debug 版本</h2>
 <p>为 <code>gcc</code> 命令加入 <code>-g</code> 选项，编译 Debug 版本。</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_8" value="gcc -g hello.c -o hello"><button class="copy-btn" onclick="util.copy(&quot;copy_8&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_4" value="gcc -g hello.c -o hello"><button class="copy-btn" onclick="util.copy(&quot;copy_4&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>之后就可以使用 GDB 来调试程序了。为 GDB 指定要运行的程序的方法有两种：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_9" value="gdb hello"><button class="copy-btn" onclick="util.copy(&quot;copy_9&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_5" value="gdb hello"><button class="copy-btn" onclick="util.copy(&quot;copy_5&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>或</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_10" value="gdb"><button class="copy-btn" onclick="util.copy(&quot;copy_10&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_6" value="gdb"><button class="copy-btn" onclick="util.copy(&quot;copy_6&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>进入 GDB 交互界面后，使用 <code>file &lt;executable&gt;</code> 指令加载可执行文件：</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(gdb) file hello</span><br></pre></td></tr></tbody></table></figure>
 <h3 id="执行程序">执行程序</h3>
@@ -846,14 +841,14 @@
 <p>考虑下面这个 <code>echo</code> 程序：</p>
 <figure class="highlight c"><figcaption><span>echo.c</span></figcaption><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// echo.c</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">usage</span><span class="params">()</span> {</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"usage: echo &lt;string&gt;\n"</span>);</span><br><span class="line">    <span class="built_in">exit</span>(<span class="number">-1</span>);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">char</span> *argv[])</span> {</span><br><span class="line">    <span class="keyword">if</span> (argc != <span class="number">2</span>) {</span><br><span class="line">        usage();</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"%s\n"</span>, argv[<span class="number">1</span>]);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>编译 Debug 版本：</p>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_11" value="gcc -g echo.c -o echo"><button class="copy-btn" onclick="util.copy(&quot;copy_11&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_7" value="gcc -g echo.c -o echo"><button class="copy-btn" onclick="util.copy(&quot;copy_7&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <p>这个 <code>echo</code> 可执行文件需要传入一个参数，我们仍然有两种方法：</p>
 <ul class="lvl-0">
 <li class="lvl-2">
 <p>在命令行中传入参数：</p>
 </li>
 </ul>
-<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_12" value="gdb --agrs ./echo hello, world"><button class="copy-btn" onclick="util.copy(&quot;copy_12&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
+<div class="tag-plugin copy"><span>BASH</span><input class="copy-area" id="copy_8" value="gdb --agrs ./echo hello, world"><button class="copy-btn" onclick="util.copy(&quot;copy_8&quot;,&quot;复制成功&quot;)"><svg class="icon copy-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" data-icon="copy:copy" aria-hidden="true"></svg></button></div>
 <div class="tag-plugin colorful note"><div class="title">注意</div><div class="body"><p><code>--agrs</code> 选项包含了 <code>./echo</code> 这条指令，它将作为一个参数传递给可执行文件，因此必须用 <code>./echo</code> 而不是 <code>echo</code>。</p></div></div>
 <ul class="lvl-0">
 <li class="lvl-2">
